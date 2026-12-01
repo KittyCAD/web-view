@@ -17,7 +17,7 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
-    "@kittycad/lib": "^4.5.40",
+    "@kittycad/lib": "^4.5.41",
     "typescript": "^5.9.3"
   },
   "devDependencies": {
