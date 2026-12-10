@@ -16,6 +16,7 @@ jobs:
     outputs:
       version: ${{ steps.package.outputs.version }}
       lib_version: ${{ steps.package.outputs.lib_version }}
+      wasm_version: ${{ steps.package.outputs.wasm_version }}
     steps:
       - uses: actions/checkout@v6
 
@@ -32,6 +33,8 @@ jobs:
         run: |
           echo "version=$(jq -r '.version' package.json)" >> "$GITHUB_OUTPUT"
           echo "lib_version=$(jq -r '.packages["node_modules/@kittycad/lib"].version' package-lock.json)" >> "$GITHUB_OUTPUT"
+          wasm_version=$(node -p 'require("@kittycad/lib/package.json").dependencies["@kittycad/kcl-wasm-lib"]')
+          echo "wasm_version=$wasm_version" >> "$GITHUB_OUTPUT"
 
       - name: Publish package if needed
         env:
@@ -81,9 +84,14 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
-      # The kcl-wasm-lib dependency is updated by its repository's CI to
-      # guarantee the correct version.
-      - run: npm install "@kittycad/lib@${{ needs.publish.outputs.lib_version }}" "@kittycad/web-view@${{ needs.publish.outputs.version }}"
+      - name: Update Viewer dependencies
+        env:
+          LIB_VERSION: ${{ needs.publish.outputs.lib_version }}
+          WEB_VIEW_VERSION: ${{ needs.publish.outputs.version }}
+          WASM_VERSION: ${{ needs.publish.outputs.wasm_version }}
+        run: |
+          npm pkg set "dependencies.@kittycad/kcl-wasm-lib=$WASM_VERSION"
+          npm install "@kittycad/lib@$LIB_VERSION" "@kittycad/web-view@$WEB_VIEW_VERSION"
 
       - name: Commit updated dependencies
         run: |
