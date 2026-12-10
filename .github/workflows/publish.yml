@@ -84,6 +84,8 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
 
+      # Viewer serves one KCL Wasm file for both workers, so its direct
+      # dependency must match the version used by @kittycad/lib.
       - name: Update Viewer dependencies
         env:
           LIB_VERSION: ${{ needs.publish.outputs.lib_version }}
