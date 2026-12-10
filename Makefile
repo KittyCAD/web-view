@@ -1,13 +1,12 @@
 .PHONY: all
 all: build
 
+.PHONY: sync-wasm
+sync-wasm: node_modules/
+	node scripts/copy-kcl-wasm.mjs
+
 .PHONY: serve
-serve: node_modules/
-	@if [ -f node_modules/@kittycad/kcl-wasm-lib/kcl_wasm_lib_bg.wasm ]; then \
-		cp node_modules/@kittycad/kcl-wasm-lib/kcl_wasm_lib_bg.wasm public/; \
-	else \
-		echo "[sync-wasm-assets] Skipping copy; missing node_modules/@kittycad/kcl-wasm-lib/kcl_wasm_lib_bg.wasm"; \
-	fi
+serve: sync-wasm
 	npx esbuild --bundle src/example.ts --outdir=public --servedir=public --serve=localhost:3000
 
 .PHONY: build

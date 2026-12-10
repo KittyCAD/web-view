@@ -19,8 +19,13 @@ An example of this component in action can be found at https://viewer.zoo.dev
 npm install @kittycad/web-view @kittycad/lib
 ```
 
-You will need to copy `node_modules/@kittycad/kcl-wasm-lib/kcl_wasm_lib_bg.wasm`
-to the root of a directory that will be served by your web server.
+Copy the `.wasm` file from the `@kittycad/kcl-wasm-lib` package that
+`@kittycad/lib` uses into your web server's public root. Keep the filename as
+shipped, including the Git hash if it has one. The SDK requests that exact name.
+
+The [copy script](scripts/copy-kcl-wasm.mjs) shows how to find the SDK's copy of
+the package and put the file in `public/`. Running `make serve` does this for
+the local demo.
 
 ## IMPORTANT NOTE ON AUTHENTICATION
 
