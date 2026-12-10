@@ -19,8 +19,10 @@ An example of this component in action can be found at https://viewer.zoo.dev
 npm install @kittycad/web-view @kittycad/lib
 ```
 
-You will need to copy `node_modules/@kittycad/kcl-wasm-lib/kcl_wasm_lib_bg.wasm`
-to the root of a directory that will be served by your web server.
+Serve the KCL Wasm binary from the root of your web server under its original
+filename. Use the `@kittycad/kcl-wasm-lib` version installed for `@kittycad/lib`
+and find the `_bg.wasm` filename in that package’s `package.json` under `files`.
+The local demo copies this file into `public/` when you run `make serve`.
 
 ## IMPORTANT NOTE ON AUTHENTICATION
 
